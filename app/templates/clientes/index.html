@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Clientes</h2>
+
+<a href="/clientes/create">
+    <button class="btn">Nuevo Cliente</button>
+</a>
+
+<br><br>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Teléfono</th>
+    </tr>
+
+    {% for c in clientes %}
+    <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.telefono }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

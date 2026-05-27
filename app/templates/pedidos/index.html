@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>🧾 Pedidos</h2>
+
+<a href="/pedidos/create">
+    <button class="btn">➕ Nuevo Pedido</button>
+</a>
+
+<br><br>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th>Producto</th>
+        <th>Monto</th>
+    </tr>
+
+    {% for p in pedidos %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.fecha.strftime('%Y-%m-%d') }}</td>
+        <td>{{ p.cliente.nombre }}</td>
+        <td>{{ p.producto.nombre }}</td>
+        <td>{{ p.monto }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

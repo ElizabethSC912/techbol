@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Productos</h2>
+
+<a href="/productos/create">
+    <button class="btn">➕ Nuevo Producto</button>
+</a>
+
+<br><br>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>   <!-- 🔥 IMPORTANTE -->
+    </tr>
+
+    {% for p in productos %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.precio }}</td>
+        <td>{{ p.stock }}</td>  <!-- 🔥 AQUÍ ESTABA EL ERROR -->
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
