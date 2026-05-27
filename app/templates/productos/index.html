@@ -15,7 +15,7 @@
         <th>ID</th>
         <th>Nombre</th>
         <th>Precio</th>
-        <th>Stock</th>   <!-- 🔥 IMPORTANTE -->
+        <th>Stock</th>  
     </tr>
 
     {% for p in productos %}
@@ -23,7 +23,7 @@
         <td>{{ p.id }}</td>
         <td>{{ p.nombre }}</td>
         <td>{{ p.precio }}</td>
-        <td>{{ p.stock }}</td>  <!-- 🔥 AQUÍ ESTABA EL ERROR -->
+        <td>{{ p.stock }}</td>  
     </tr>
     {% endfor %}
 </table>

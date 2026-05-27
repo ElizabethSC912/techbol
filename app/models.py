@@ -25,6 +25,5 @@ class Pedido(db.Model):
     cliente_id = db.Column(db.Integer, db.ForeignKey("cliente.id"), nullable=False)
     producto_id = db.Column(db.Integer, db.ForeignKey("producto.id"), nullable=False)
 
-    # 🔥 SOLO AQUÍ las relaciones
     cliente = db.relationship("Cliente", backref="pedidos")
     producto = db.relationship("Producto", backref="pedidos")

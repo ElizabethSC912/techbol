@@ -11,13 +11,11 @@ def create_app():
 
     db.init_app(app)
 
-    # 🔥 IMPORTANTE: importar modelos ANTES de create_all
     from app import models
 
     with app.app_context():
         db.create_all()
 
-    # Blueprints
     from app.clientes.routes import bp_clientes
     from app.productos.routes import bp_productos
     from app.pedidos.routes import bp_pedidos
